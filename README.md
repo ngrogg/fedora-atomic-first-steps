@@ -69,6 +69,7 @@ Skipping that step can cause any rpmfusion packages to fail to upgrade when reba
 
 At this point if any layered software is needed here is when it should be installed: <br>
 `rpm-ostree install \` <br>
+`    distrobox \` <br>
 `    vim-enhanced \` <br>
 `    zsh` <br>
 
@@ -78,11 +79,25 @@ Have that argument somewhere else!
 Create any containers if needed: <br>
 `toolbox create dev_box`
 
+Alternatively use distrobox: <br>
+`distrobox create --name CONTAINER_NAME --image DISTRO:VERSION`
+
+Ex. <br>
+`distrobox create --name dev_environment --image fedora:latest`
+
 Install packages or run commands on those containers if needed: <br>
 `toolbox run --container dev_box sudo dnf install ansible git vagrant -y`
 
+Distrobox version: <br>
+`distrobox enter --name CONTAINER_NAME -- COMMAND`
+
+Ex. <br>
+`distrobox enter dev_environment -- sudo dnf install falkon -y`
+
+Export from Distrobox if needed. 
+
 If any layered packages were installed reboot to complete the install: <br>
-systemctl reboot
+`systemctl reboot`
 
 ## Third boot, post-install configs
 If no layered packages were installed in the last boot just continue from here.
