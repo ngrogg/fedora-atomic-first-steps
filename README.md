@@ -100,25 +100,26 @@ If any layered packages were installed reboot to complete the install: <br>
 `systemctl reboot`
 
 ## Third boot, post-install configs
-If no layered packages were installed in the last boot just continue from here.
+If no layered packages were installed in the last boot just continue from here. Below is an example to configure a basic firewalld profile.
 
-Configure a basic firewalld profile: <br>
-`# Enable firewalld` <br>
+### Configure a basic firewalld profile
+
+#### Enable firewall
 `sudo systemctl enable --now firewalld` <br>
-` ` <br>
-`# Set default zone to public, assume untrusted networks` <br>
+
+#### Set default zone to public, assume untrusted networks
 `sudo firewall-cmd --set-default-zone=public` <br>
-` ` <br>
-`# Disable forwarding` <br>
+
+#### Disable forwarding
 `sudo firewall-cmd --permanent --zone=public --remove-masquerade` <br>
-` ` <br>
-`# Disable ssh firewall rules` <br>
+
+#### Disable ssh firewall rules
 `sudo firewall-cmd --permanent --zone=public --remove-service=ssh` <br>
-` ` <br>
-`# Configure logging for "low" equivalent` <br>
+
+#### Configure logging for "low" equivalent
 `sudo firewall-cmd --set-log-denied=unicast` <br>
-` ` <br>
-`# Reload firewall rules, list rules` <br>
+
+#### Reload firewall rules, list rules
 `sudo firewall-cmd --reload` <br>
 `sudo firewall-cmd --list-all` <br>
 
