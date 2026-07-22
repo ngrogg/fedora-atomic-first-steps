@@ -38,24 +38,23 @@ Use the Application ID to remove any possible ambiguity.
 
 For example there are several GoDot flatpaks: <br>
 `$ flatpak search godot` <br>
-`Godot Engine (C… Easily create 2D and 3D games  org.godotengine.GodotSharp           4.3         stable flathub` <br>
-`Godot 3 (C#/.NE… Easily create 2D and 3D games  org.godotengine.Godot3Sharp          3.6         stable flathub` <br>
-`Godot 3          Easily create 2D and 3D games  org.godotengine.Godot3               3.6         stable flathub` <br>
-`Godot Engine     Easily create 2D and 3D games  org.godotengine.Godot                4.7         stable flathub` <br>
-`godl             Godot version manager          io.github.sockeye_d.godl             1.3         stable flathub` <br>
+`Godot Engine (C… Easily create 2D and 3D games org.godotengine.GodotSharp   4.3 stable flathub` <br>
+`Godot 3 (C#/.NE… Easily create 2D and 3D games oorg.godotengine.Godot3Sharp 3.6 stable flathub` <br>
+`Godot 3          Easily create 2D and 3D games oorg.godotengine.Godot3      3.6 stable flathub` <br>
+`Godot Engine     Easily create 2D and 3D games oorg.godotengine.Godot       4.7 stable flathub` <br>
+`godl             Godot version manager         oio.github.sockeye_d.godl    1.3 stable flathub` <br>
 
 Just trying to install "godot" will prompt the user to select a version: <br>
 `$ flatpak install godot` <br>
 `Looking for matches…` <br>
 `Similar refs found for ‘godot’ in remote ‘flathub’ (user):` <br>
-` ` <br>
-`   1) app/org.godotengine.godot.BaseApp/x86_64/3.6-25.08` <br>
-`   2) app/org.godotengine.godot.BaseApp/x86_64/3.3-23.08` <br>
-`   3) app/org.godotengine.GodotSharp/x86_64/stable` <br>
-`   4) app/org.godotengine.godot.BaseApp/x86_64/3.1.1` <br>
-`   5) app/org.godotengine.Godot3/x86_64/stable` <br>
-`   6) app/org.godotengine.godot.BaseApp/x86_64/4.3-24.08` <br>
-`   7) app/org.godotengine.godot.BaseApp/x86_64/3.5-23.08` <br>
+`1) app/org.godotengine.godot.BaseApp/x86_64/3.6-25.08` <br>
+`2) app/org.godotengine.godot.BaseApp/x86_64/3.3-23.08` <br>
+`3) app/org.godotengine.GodotSharp/x86_64/stable` <br>
+`4) app/org.godotengine.godot.BaseApp/x86_64/3.1.1` <br>
+`5) app/org.godotengine.Godot3/x86_64/stable` <br>
+`6) app/org.godotengine.godot.BaseApp/x86_64/4.3-24.08` <br>
+`7) app/org.godotengine.godot.BaseApp/x86_64/3.5-23.08` <br>
 
 Not a desirable outcome in any kind of hands-off automated scripts. Something the `--assumeyes` flag will allow.
 
@@ -74,6 +73,7 @@ At this point if any layered software is needed here is when it should be instal
 `    zsh` <br>
 
 These packages were chosen just to highlight the command, not as an endorsement of whether or not to layer packages.
+
 Have that argument somewhere else!
 
 If any layered packages were installed reboot to complete the install: <br>
@@ -107,7 +107,7 @@ Make any other desired change, load configs, sign into things etc.
 
 ### Configure Toolbox/Distrobox containers
 
-Create any containers if needed: <br>
+Create any toolbox containers if needed: <br>
 `toolbox create dev_box`
 
 Alternatively use distrobox: <br>
@@ -116,13 +116,24 @@ Alternatively use distrobox: <br>
 Ex. <br>
 `distrobox create --name dev_environment --image fedora:latest`
 
-Install packages or run commands on those containers if needed: <br>
+Install packages or run commands on those containers if needed. <br>
+Toolbox command: <br>
 `toolbox run --container dev_box sudo dnf install ansible git vagrant -y`
 
-Distrobox version: <br>
+Distrobox command: <br>
 `distrobox enter --name CONTAINER_NAME -- COMMAND`
 
 Ex. <br>
 `distrobox enter dev_environment -- sudo dnf install falkon -y`
 
-Export from Distrobox if needed.
+Export from Distrobox if needed: <br>
+`distrobox-export --app falkon`
+
+## Misc.
+Update command: <br>
+`rpm-ostree upgrade; flatpak update --assumeyes; flatpak uninstall --unused`
+
+Pin current build: <br>
+`sudo ostree admin pin 0`
+
+Useful before rebasing or major upgrades.
